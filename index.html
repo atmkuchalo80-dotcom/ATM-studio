@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ATM Studio – Art, Tech, Motion</title>
+<meta name="claude:search" content="Website for ATM Studio, an indie game studio. Dark neon page with a glowing cyan ATM logo, circuit-board ring and paint splashes. Shows the studio's games in development (The Elemental Bound, Assassin X Princess, Emoji Story) and what the studio stands for: art, tech and motion. Also called an indie game studio landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Outfit:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07051a; --panel:#110d2e; --ink:#eef0ff; --muted:#a39fd0;
+  --cyan:#22f0e0; --violet:#8a4bff; --orange:#ff8a2a;
+  --head:"Chakra Petch","Arial Black",Impact,sans-serif;
+  --body:"Outfit","Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+nav b{font:italic 700 1.4rem var(--head);color:var(--cyan);letter-spacing:.04em}
+nav div{display:flex;gap:1.5rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+/* hero: the wordmark is the one bold moment */
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+   radial-gradient(circle at 12% 18%,rgba(34,240,224,.35),transparent 22%),
+   radial-gradient(circle at 88% 22%,rgba(138,75,255,.45),transparent 24%),
+   radial-gradient(circle at 92% 90%,rgba(255,138,42,.35),transparent 20%),
+   radial-gradient(circle at 8% 85%,rgba(138,75,255,.3),transparent 22%)}
+.ring{position:absolute;width:min(78vw,560px);aspect-ratio:1;border-radius:50%;z-index:-1;
+  border:3px solid transparent;
+  background:conic-gradient(from 200deg,var(--violet),var(--cyan),var(--violet),var(--orange),var(--violet)) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  box-shadow:0 0 60px rgba(138,75,255,.45);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:0;font:italic 700 clamp(5rem,24vw,13rem)/.9 var(--head);color:var(--cyan);
+  text-shadow:0 0 28px rgba(34,240,224,.55),0 6px 0 #04303a}
+.tag{margin:1.2rem 0 2rem;font-size:1.25rem;color:var(--muted);letter-spacing:.35em}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:4px;background:var(--cyan);color:#021a1c;font-weight:500;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,240,224,.4)}
+
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--violet);margin-left:.6rem}
+.btn.alt:hover{box-shadow:0 8px 24px rgba(138,75,255,.45)}
+.ceo{margin:2.2rem 0 0;color:var(--muted)}
+.ceo b{color:var(--ink);font-weight:500}
+section{padding:4.5rem 0}
+h2{margin:0 0 .6rem;font:italic 700 clamp(2rem,6vw,3.2rem)/1.05 var(--head)}
+.lead{max-width:56ch;color:var(--muted);margin:0 0 2.5rem}
+
+/* games: one featured, two smaller */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.game{position:relative;padding:1.8rem;background:var(--panel);border-left:4px solid var(--violet);border-radius:2px 14px 2px 14px;overflow:hidden}
+.game.main{grid-column:1/-1;border-color:var(--cyan);padding:2.4rem;background:linear-gradient(120deg,#17114a,var(--panel) 70%)}
+.game:nth-child(3){border-color:var(--orange)}
+.game h3{margin:0 0 .4rem;font:italic 700 1.6rem var(--head)}
+.game.main h3{font-size:2.3rem}
+.game p{margin:.3rem 0 1rem;color:var(--muted);max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.meta span{font-size:.85rem;padding:.2rem .7rem;border:1px solid #3a3470;border-radius:99px;color:var(--ink)}
+.meta .dev{border-color:var(--orange);color:var(--orange)}
+.big{position:absolute;right:1.2rem;bottom:.2rem;font-size:5rem;opacity:.9;pointer-events:none}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.pillars h3{margin:0 0 .4rem;font:italic 700 1.9rem var(--head)}
+.pillars div:nth-child(1) h3{color:var(--orange)}
+.pillars div:nth-child(2) h3{color:var(--cyan)}
+.pillars div:nth-child(3) h3{color:var(--violet)}
+.pillars p{margin:0;color:var(--muted)}
+
+.contact{text-align:center;border-top:1px solid #2a2563}
+.contact .lead{margin-inline:auto}
+footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:720px){
+  .games,.pillars{grid-template-columns:1fr}
+  nav div{gap:1rem}
+  .game.main{padding:1.8rem}
+  .big{font-size:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>ATM</b>
+    <div><a href="#games">Games</a><a href="#studio">Studio</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="ring" aria-hidden="true"></div>
+    <div>
+      <h1>ATM</h1>
+      <p class="tag">Art &bull; Tech &bull; Motion</p>
+      <a class="btn" href="#games">See our games</a>
+    </div>
+  </header>
+
+  <section id="games">
+    <h2>Games in the works</h2>
+    <p class="lead">Three games are in development at ATM Studio, each built to run on modest hardware.</p>
+    <div class="games">
+      <article class="game main">
+        <h3>The Elemental Bound</h3>
+        <p>A story-driven action game based on our own two-season novel series. The world and its characters started on the page, and now you play them.</p>
+        <div class="meta"><span class="dev">In development</span><span>Action</span><span>Story-driven</span></div>
+        <div class="big" aria-hidden="true">🔥💧🌪️</div>
+      </article>
+      <article class="game">
+        <h3>Assassin X Princess</h3>
+        <p>A small 3D stealth game made in Godot. Slip through the shadows on PC first, then on mobile.</p>
+        <div class="meta"><span class="dev">In development</span><span>Stealth</span><span>PC</span><span>Mobile</span></div>
+      </article>
+      <article class="game">
+        <h3>Emoji Story</h3>
+        <p>An action-adventure where every character, enemy and tile is an emoji. No art budget needed, just imagination.</p>
+        <div class="meta"><span class="dev">In development</span><span>Adventure</span><span>PC</span><span>Android</span></div>
+        <div class="big" aria-hidden="true">⚔️</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="studio">
+    <h2>What ATM stands for</h2>
+    <p class="lead">We are an indie studio that makes games, music and animated stories under one roof.</p>
+    <div class="pillars">
+      <div><h3>Art</h3><p>Characters, worlds and covers with a bold, colorful look that is hard to mistake for anyone else's.</p></div>
+      <div><h3>Tech</h3><p>Games built with Godot and made to run well on everyday phones and low-end PCs.</p></div>
+      <div><h3>Motion</h3><p>Animation, music and game feel that keep every scene moving.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Work with us</h2>
+    <p class="lead">Want to play, collaborate or follow along as the games take shape? Email us or join the community on Discord.</p>
+    <a class="btn" href="mailto:atmkuchalo80@gmail.com">Email ATM Studio</a>
+    <a class="btn alt" href="https://discord.gg/4zaAp953k" target="_blank" rel="noopener">Join our Discord</a>
+    <p class="ceo"><b>Andrew Tom Mwanamwale</b> (ATM Tjay), CEO of ATM Studio</p>
+  </section>
+
+  <footer>&copy; 2026 ATM Studio, led by Andrew Tom Mwanamwale (ATM Tjay). Art, Tech, Motion.</footer>
+</div>
+</body>
+</html>
